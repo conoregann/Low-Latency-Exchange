@@ -158,9 +158,4 @@ loopback acknowledgement latency without modifying matching. The measured
 before/after evidence and its idle-wakeup tradeoff are recorded in
 [benchmarks.md](benchmarks.md).
 
-## Future improvements
-
-Potential follow-up work includes an architecture diagram, a short terminal demo,
-a threat and failure-mode summary, and a release checklist. Any future
-performance change should preserve the documented measurement method and
-correctness suite.
+Planned work is in the [roadmap](roadmap.md).
