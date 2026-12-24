@@ -166,7 +166,7 @@ enum class ReadStatus : std::uint8_t {
 
 struct ReadResult {
     ReadStatus status = ReadStatus::end;
-    std::optional<EventLogError> error;
+    std::optional<EventLogError> error = std::nullopt;
     CapturedCommand command = std::monostate{};
 };
 
