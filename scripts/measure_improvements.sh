@@ -70,4 +70,4 @@ for run in 1 2 3 4 5; do
 done
 
 echo
-"$work/after/low_latency_exchange_design_comparison"
+TMPDIR="$work" "$work/after/low_latency_exchange_design_comparison"
