@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduces the figures in docs/improvements.md. Run on an idle machine.
+# Reproduces the figures in docs/benchmarks.md. Run on an idle machine.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

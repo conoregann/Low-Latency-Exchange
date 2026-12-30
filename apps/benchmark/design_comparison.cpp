@@ -1,4 +1,4 @@
-// Measures the design choices described in docs/improvements.md. Each figure is
+// Measures the design choices described in docs/benchmarks.md. Each figure is
 // the median of kRuns runs, with the lowest and highest beside it.
 
 #include <algorithm>
