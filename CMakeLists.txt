@@ -65,6 +65,13 @@ add_executable(low_latency_exchange_benchmark
 target_link_libraries(low_latency_exchange_benchmark PRIVATE low_latency_exchange_core)
 low_latency_exchange_enable_warnings(low_latency_exchange_benchmark)
 
+add_executable(low_latency_exchange_design_comparison
+    apps/benchmark/design_comparison.cpp
+)
+target_include_directories(low_latency_exchange_design_comparison PRIVATE tests)
+target_link_libraries(low_latency_exchange_design_comparison PRIVATE low_latency_exchange_core)
+low_latency_exchange_enable_warnings(low_latency_exchange_design_comparison)
+
 include(CTest)
 if(BUILD_TESTING)
     add_executable(low_latency_exchange_smoke_test

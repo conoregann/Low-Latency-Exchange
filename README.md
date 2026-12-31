@@ -16,8 +16,8 @@ client → TCP gateway → bounded queue → matching engine → market data
 
 | Mode | Commands per second | 99% within |
 | --- | ---: | ---: |
-| Matching only | 4,908,367 | 512 ns |
-| Through the local TCP gateway | 5,280 | 262 µs |
+| Matching only | 4,908,367 | 1,024 ns |
+| Through the local TCP gateway | 5,280 | 524 µs |
 
 These are local development figures. [Benchmarks](docs/benchmarks.md) explains the method and limits.
 

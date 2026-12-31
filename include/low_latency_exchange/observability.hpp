@@ -27,7 +27,8 @@ struct LatencyHistogramSnapshot {
         for (std::size_t index = 0; index < buckets.size(); ++index) {
             observed += buckets[index];
             if (observed > rank) {
-                return index == 0 ? 1 : (std::uint64_t{1} << index);
+                // Bucket `index` holds [2^index, 2^(index + 1)).
+                return index + 1 == buckets.size() ? max_nanoseconds : (std::uint64_t{1} << (index + 1));
             }
         }
         return max_nanoseconds;

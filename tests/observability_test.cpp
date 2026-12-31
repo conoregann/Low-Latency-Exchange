@@ -7,6 +7,7 @@
 using low_latency_exchange::CancelOrder;
 using low_latency_exchange::InboundMessage;
 using low_latency_exchange::InboundQueue;
+using low_latency_exchange::LatencyHistogram;
 using low_latency_exchange::MatchingEngineService;
 using low_latency_exchange::NewOrder;
 using low_latency_exchange::OrderId;
@@ -62,5 +63,10 @@ int main() {
     passed &= test_util::check(metrics.outbound_queue_high_water == 4, "measure outbound high-water");
     passed &= test_util::check(metrics.command_to_ack_latency.count == 3, "record command latency");
     passed &= test_util::check(metrics.command_to_ack_latency.max_nanoseconds > 0, "latency has a maximum");
+
+    LatencyHistogram histogram;
+    histogram.observe(100);
+    passed &= test_util::check(histogram.snapshot().percentile_upper_bound(0.99) == 128,
+                               "percentile bound is not below the observation");
     return passed ? 0 : 1;
 }
